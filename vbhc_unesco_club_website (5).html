@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VBHC UNESCO Club | Youth for Peace, Sustainability & Heritage</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Tone.js CDN for Audio Feedback -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        unesco: {
+                            blue: '#0284C7',        /* Soft sky blue */
+                            softBlue: '#E0F2FE',    /* Light pastel blue background */
+                            navy: '#0F172A',        /* Gentle deep navy for dark mode */
+                            gold: '#F59E0B',        /* Warm soft gold */
+                            emerald: '#10B981',     /* Minty green */
+                            lightBg: '#F8FAFC',     /* Soft off-white */
+                            cardLight: '#FFFFFF',
+                            cardDark: '#1E293B'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif']
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 30px -5px rgba(2, 132, 199, 0.08)',
+                        'soft-lg': '0 20px 40px -10px rgba(15, 23, 42, 0.06)'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Softer Glassmorphism Effects */
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+        .dark .glass-nav {
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(16px);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(226, 232, 240, 0.6);
+        }
+        .dark .glass-card {
+            background: rgba(30, 41, 59, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(51, 65, 85, 0.5);
+        }
+        /* Soft Pastel Ambient Hero Background */
+        .hero-bg {
+            background: linear-gradient(135deg, rgba(240, 249, 255, 0.95) 0%, rgba(224, 242, 254, 0.85) 50%, rgba(243, 244, 246, 0.95) 100%);
+        }
+        .dark .hero-bg {
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.98) 0%, rgba(30, 41, 59, 0.95) 100%);
+        }
+        /* Gentle Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        .dark ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #bae6fd;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #38bdf8;
+        }
+    </style>
+</head>
+<body class="font-sans bg-slate-50 dark:bg-unesco-navy text-slate-700 dark:text-slate-200 transition-colors duration-300 antialiased selection:bg-sky-200 selection:text-sky-900">
+
+    <!-- Navigation Bar -->
+    <header class="fixed top-0 left-0 right-0 z-50 glass-nav transition-all duration-300 border-b border-slate-100 dark:border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo & Brand -->
+                <a href="#home" class="flex items-center gap-3.5 group">
+                    <div class="w-12 h-12 rounded-full overflow-hidden shadow-md group-hover:scale-105 transition-transform duration-300 flex-shrink-0">
+                        <img src="https://raw.githubusercontent.com/vbhcunesco/Website/main/vbhc_unesco_club_logo.jpg" alt="VBHC UNESCO Club Logo" class="w-full h-full object-cover select-none">
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="font-bold text-lg tracking-tight text-slate-900 dark:text-white">VBHC</span>
+                            <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-sky-100/80 text-sky-700 dark:bg-sky-900/40 dark:text-sky-300">UNESCO CLUB</span>
+                        </div>
+                        <p class="text-[10px] tracking-wider text-slate-400 font-medium uppercase">Peace • Education • Heritage</p>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium">
+                    <a href="#about" class="text-slate-600 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-400 transition-colors">About Us</a>
+                    <a href="#sdgs" class="text-slate-600 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-400 transition-colors">UN SDGs</a>
+                    <a href="#events" class="text-slate-600 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-400 transition-colors">Events & Activities</a>
+                </nav>
+
+                <!-- Action Controls (Theme Toggle) -->
+                <div class="flex items-center gap-3">
+                    <button id="themeToggleBtn" aria-label="Toggle Dark/Light Mode" class="p-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-amber-300 hover:bg-slate-200/70 dark:hover:bg-slate-700 transition-colors">
+                        <i id="themeIcon" class="fa-solid fa-sun text-base"></i>
+                    </button>
+                    <!-- Mobile Menu Toggle Button -->
+                    <button id="mobileMenuBtn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Nav Drawer -->
+        <div id="mobileMenu" class="hidden md:hidden border-b border-slate-100 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur-lg px-4 pt-2 pb-6 space-y-2 transition-all duration-300">
+            <a href="#about" class="mobile-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">About Us</a>
+            <a href="#sdgs" class="mobile-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">UN SDGs</a>
+            <a href="#events" class="mobile-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Events & Activities</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-[85vh] flex items-center pt-28 pb-16 hero-bg text-slate-800 dark:text-white overflow-hidden">
+        <!-- Ambient Decorative Glow Spheres -->
+        <div class="absolute top-12 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-sky-200/40 dark:bg-sky-900/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-10 right-10 w-80 h-80 bg-teal-100/50 dark:bg-teal-900/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full text-center">
+            <div class="space-y-6">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-100/80 dark:bg-sky-900/40 text-sky-800 dark:text-sky-300 text-xs font-semibold tracking-wide border border-sky-200/50 dark:border-sky-800/50">
+                    <i class="fa-solid fa-seedling text-emerald-500"></i> UNESCO Youth & Education Network
+                </div>
+
+                <h1 class="text-3xl sm:text-5xl lg:text-6xl font-semibold tracking-tight leading-tight font-serif text-slate-900 dark:text-white">
+                    Inspiring Students, Creating Change
+                </h1>
+
+                <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto font-normal leading-relaxed">
+                    The VBHC UNESCO Club encourages students to take meaningful action through environmental initiatives, community engagement, cultural awareness, and activities that promote healthy and responsible lifestyles.
+                </p>
+
+                <!-- Hero CTAs -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
+                    <a href="#about" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-medium text-sm shadow-soft transition-all duration-300 text-center flex items-center justify-center gap-2">
+                        <span>Learn More About Our Mission</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+
+                    <a href="#events" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-medium text-sm transition-all duration-300 text-center flex items-center justify-center gap-2">
+                        <i class="fa-regular fa-calendar-check text-sky-500"></i> View Activities
+                    </a>
+                </div>
+
+                <!-- Soft Impact Indicators -->
+                <div class="grid grid-cols-3 gap-6 pt-10 border-t border-slate-200/60 dark:border-slate-800 max-w-xl mx-auto">
+                    <div class="text-center">
+                        <div class="text-2xl sm:text-3xl font-bold text-sky-600 dark:text-sky-400 font-serif"><span class="counter" data-target="200">0</span>+</div>
+                        <div class="text-xs text-slate-500 dark:text-slate-400 font-medium">Youth Participants</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-2xl sm:text-3xl font-bold text-emerald-600 dark:text-emerald-400 font-serif"><span class="counter" data-target="200">0</span>+</div>
+                        <div class="text-xs text-slate-500 dark:text-slate-400 font-medium">Community Drives</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-2xl sm:text-3xl font-bold text-amber-500 dark:text-amber-400 font-serif"><span class="counter" data-target="8">0</span></div>
+                        <div class="text-xs text-slate-500 dark:text-slate-400 font-medium">SDGs Supported</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about" class="py-20 bg-white dark:bg-unesco-navy relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center max-w-2xl mx-auto space-y-3 mb-16">
+                <span class="text-xs font-semibold uppercase tracking-widest text-sky-600 dark:text-sky-400 bg-sky-50 dark:bg-sky-950/50 px-3 py-1 rounded-full border border-sky-100 dark:border-sky-900">Knowledge & Heritage</span>
+                <h2 class="text-2xl sm:text-4xl font-semibold font-serif text-slate-900 dark:text-white">Fostering Peace & Ethical Growth</h2>
+                <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
+                    Connecting global UNESCO principles with local youth leadership at Vishnu Boys’ Hindu College.
+                </p>
+            </div>
+
+            <!-- About UNESCO & About VBHC UNESCO Club Knowledge Cards Grid -->
+            <div class="grid lg:grid-cols-2 gap-8 mb-16">
+                
+                <!-- Card 1: About UNESCO -->
+                <div class="glass-card p-8 rounded-3xl border border-sky-100/80 dark:border-slate-800 shadow-soft transition-all duration-300 flex flex-col justify-between">
+                    <div class="space-y-5">
+                        <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 rounded-2xl bg-sky-100/80 dark:bg-sky-900/50 text-sky-600 dark:text-sky-300 flex items-center justify-center text-xl shadow-sm">
+                                    <i class="fa-solid fa-globe"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-semibold text-slate-900 dark:text-white font-serif">About UNESCO</h3>
+                                    <p class="text-xs text-sky-600 dark:text-sky-400 font-medium">United Nations Educational, Scientific & Cultural Organization</p>
+                                </div>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-sky-50 dark:bg-sky-900/30 text-sky-700 dark:text-sky-300 text-xs font-semibold border border-sky-200/60 dark:border-sky-800/50">
+                                Est. 1945
+                            </span>
+                        </div>
+
+                        <p class="text-slate-600 dark:text-slate-300 text-xs sm:text-sm leading-relaxed">
+                            UNESCO stands for the <strong class="text-slate-800 dark:text-slate-100 font-semibold">United Nations Educational, Scientific and Cultural Organization</strong>. It was established by the United Nations (UN) in 1945, following the belief among nations, shaped by two world wars within a single generation, that political and economic agreements alone were insufficient to establish lasting peace. Instead, they believed that peace must be built upon humanity’s moral and intellectual solidarity.
+                        </p>
+
+                        <p class="text-slate-600 dark:text-slate-300 text-xs sm:text-sm leading-relaxed">
+                            UNESCO serves as the UN’s specialized agency for education, science and culture. It works to promote international cooperation in these areas and to contribute to peace and sustainable development. UNESCO currently has <span class="font-semibold text-sky-700 dark:text-sky-300">194 Member States</span> and <span class="font-semibold text-sky-700 dark:text-sky-300">12 Associate Members</span>.
+                        </p>
+                    </div>
+
+                    <!-- Aesthetic Highlights Bar -->
+                    <div class="grid grid-cols-2 gap-3 pt-6 mt-6 border-t border-slate-100 dark:border-slate-800">
+                        <div class="flex items-center gap-2.5 p-3 rounded-2xl bg-sky-50/60 dark:bg-slate-800/50 text-slate-700 dark:text-slate-300 text-xs">
+                            <i class="fa-solid fa-dove text-sky-500 text-base"></i>
+                            <span>Moral & Intellectual Solidarity</span>
+                        </div>
+                        <div class="flex items-center gap-2.5 p-3 rounded-2xl bg-sky-50/60 dark:bg-slate-800/50 text-slate-700 dark:text-slate-300 text-xs">
+                            <i class="fa-solid fa-landmark text-amber-500 text-base"></i>
+                            <span>194 Member States</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2: About the VBHC UNESCO Club -->
+                <div class="glass-card p-8 rounded-3xl border border-emerald-100/80 dark:border-slate-800 shadow-soft transition-all duration-300 flex flex-col justify-between">
+                    <div class="space-y-5">
+                        <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 rounded-2xl bg-emerald-100/80 dark:bg-emerald-900/50 text-emerald-600 dark:text-emerald-300 flex items-center justify-center text-xl shadow-sm">
+                                    <i class="fa-solid fa-graduation-cap"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-semibold text-slate-900 dark:text-white font-serif">About VBHC UNESCO Club</h3>
+                                    <p class="text-xs text-emerald-600 dark:text-emerald-400 font-medium">Vishnu Boys’ Hindu College Chapter</p>
+                                </div>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300 text-xs font-semibold border border-emerald-200/60 dark:border-emerald-800/50">
+                                Est. 2007
+                            </span>
+                        </div>
+
+                        <p class="text-slate-600 dark:text-slate-300 text-xs sm:text-sm leading-relaxed">
+                            The <strong class="text-slate-800 dark:text-slate-100 font-semibold">Vishnu Boys’ Hindu College UNESCO Club</strong> was established in 2007 under the guidance of <span class="font-semibold text-slate-900 dark:text-white">Mr. Dev Pooma</span>, a former teacher of the school who now serves as a <span class="text-emerald-700 dark:text-emerald-300 font-medium">School Supervisor III</span> under the Ministry of Education. Mr. Pooma was also a well-known Spanish teacher at Vishnu Boys’ Hindu College.
+                        </p>
+
+                        <p class="text-slate-600 dark:text-slate-300 text-xs sm:text-sm leading-relaxed">
+                            Since its establishment in 2007, the UNESCO Club has undertaken initiatives that promote environmental awareness and healthy lifestyles, including environmentally conscious activities such as beach cleanups and initiatives that encourage physical activity through organized walks. Through these activities, the club continues to promote values of environmental responsibility, community involvement and personal well-being among students.
+                        </p>
+                    </div>
+
+                    <!-- Aesthetic Highlights Bar -->
+                    <div class="grid grid-cols-2 gap-3 pt-6 mt-6 border-t border-slate-100 dark:border-slate-800">
+                        <div class="flex items-center gap-2.5 p-3 rounded-2xl bg-emerald-50/60 dark:bg-slate-800/50 text-slate-700 dark:text-slate-300 text-xs">
+                            <i class="fa-solid fa-umbrella-beach text-sky-500 text-base"></i>
+                            <span>Beach Cleanups & Ecology</span>
+                        </div>
+                        <div class="flex items-center gap-2.5 p-3 rounded-2xl bg-emerald-50/60 dark:bg-slate-800/50 text-slate-700 dark:text-slate-300 text-xs">
+                            <i class="fa-solid fa-person-walking text-emerald-500 text-base"></i>
+                            <span>Healthy Lifestyles & Walks</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Vision, Mission & Philosophy Cards -->
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Card 1: Vision -->
+                <div class="glass-card p-8 rounded-3xl hover:shadow-soft transition-all duration-300">
+                    <div class="w-12 h-12 rounded-2xl bg-sky-50 dark:bg-sky-900/40 text-sky-600 dark:text-sky-300 flex items-center justify-center text-xl mb-5">
+                        <i class="fa-solid fa-eye"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-slate-900 dark:text-white mb-2">Our Vision</h3>
+                    <p class="text-slate-600 dark:text-slate-300 text-xs sm:text-sm leading-relaxed">
+                        To serve as an inspiring student platform promoting intercultural understanding, human dignity, and sustainable development across campuses and local communities.
+                    </p>
+                </div>
+
+                <!-- Card 2: Mission -->
+                <div class="glass-card p-8 rounded-3xl hover:shadow-soft transition-all duration-300">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400 flex items-center justify-center text-xl mb-5">
+                        <i class="fa-solid fa-bullseye"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-slate-900 dark:text-white mb-2">Our Mission</h3>
+                    <p class="text-slate-600 dark:text-slate-300 text-xs sm:text-sm leading-relaxed">
+                        To empower youth with ethical mindsets, literacy outreach, and environmental care needed to contribute meaningfully towards the UN Sustainable Development Goals.
+                    </p>
+                </div>
+
+                <!-- Card 3: Values -->
+                <div class="glass-card p-8 rounded-3xl hover:shadow-soft transition-all duration-300">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-xl mb-5">
+                        <i class="fa-solid fa-handshake-angle"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-slate-900 dark:text-white mb-2">Core Philosophy</h3>
+                    <p class="text-slate-600 dark:text-slate-300 text-xs sm:text-sm leading-relaxed">
+                        Grounded in empathy, integrity, and global ethics, we believe that education and collaborative dialogue build the foundation for long-term peace and social progress.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Pillars of Action -->
+            <div class="mt-16 bg-slate-900 text-white rounded-3xl p-8 sm:p-12 shadow-soft-lg relative overflow-hidden">
+                <div class="absolute right-0 top-0 w-80 h-80 bg-sky-500/10 rounded-full blur-3xl pointer-events-none"></div>
+                <h3 class="text-xl font-semibold font-serif mb-8 text-center sm:text-left text-slate-100">Our 4 Action Pillars</h3>
+
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="p-5 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm">
+                        <i class="fa-solid fa-graduation-cap text-xl text-sky-400 mb-2.5"></i>
+                        <h4 class="font-semibold text-sm text-white mb-1">Quality Education</h4>
+                        <p class="text-xs text-slate-300 leading-relaxed">Promoting literacy, youth skills, and equitable learning access.</p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm">
+                        <i class="fa-solid fa-leaf text-xl text-emerald-400 mb-2.5"></i>
+                        <h4 class="font-semibold text-sm text-white mb-1">Climate Action</h4>
+                        <p class="text-xs text-slate-300 leading-relaxed">Beach cleanups, tree planting, and eco-literacy.</p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm">
+                        <i class="fa-solid fa-landmark text-xl text-amber-400 mb-2.5"></i>
+                        <h4 class="font-semibold text-sm text-white mb-1">Cultural Heritage</h4>
+                        <p class="text-xs text-slate-300 leading-relaxed">Preserving local history, arts, and intercultural appreciation.</p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm">
+                        <i class="fa-solid fa-dove text-xl text-indigo-300 mb-2.5"></i>
+                        <h4 class="font-semibold text-sm text-white mb-1">Peace & Inclusion</h4>
+                        <p class="text-xs text-slate-300 leading-relaxed">Human rights awareness, community walks, and wellness.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- UN Sustainable Development Goals Grid -->
+    <section id="sdgs" class="py-20 bg-slate-50 dark:bg-unesco-navy/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto space-y-3 mb-16">
+                <span class="text-xs font-semibold uppercase tracking-widest text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/50 px-3 py-1 rounded-full border border-emerald-100 dark:border-emerald-900">Global Objectives</span>
+                <h2 class="text-2xl sm:text-4xl font-semibold font-serif text-slate-900 dark:text-white">UN Sustainable Development Goals</h2>
+                <p class="text-slate-600 dark:text-slate-300 text-xs sm:text-sm">
+                    Select any goal below to explore how VBHC UNESCO Club aligns its activities with the UN 2030 Agenda.
+                </p>
+            </div>
+
+            <!-- Dynamic Interactive SDG Grid -->
+            <div id="sdgGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
+                <!-- JavaScript populates soft SDG cards -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Events & Activities Section -->
+    <section id="events" class="py-20 bg-white dark:bg-unesco-navy">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                <div class="space-y-2">
+                    <span class="text-xs font-semibold uppercase tracking-widest text-sky-600 dark:text-sky-400 bg-sky-50 dark:bg-sky-950/50 px-3 py-1 rounded-full border border-sky-100 dark:border-sky-900">Community Outreach</span>
+                    <h2 class="text-2xl sm:text-4xl font-semibold font-serif text-slate-900 dark:text-white">Events & Activities</h2>
+                    <p class="text-slate-600 dark:text-slate-300 text-xs sm:text-sm max-w-xl">
+                        Explore upcoming student workshops, environmental drives, and heritage activities.
+                    </p>
+                </div>
+
+                <!-- Event Filter Tags -->
+                <div class="flex flex-wrap gap-2" id="eventFilters">
+                    <button onclick="filterEvents('all')" class="event-filter-btn active px-4 py-2 rounded-2xl text-xs font-medium bg-sky-600 text-white shadow-soft transition-all">All Events</button>
+                    <button onclick="filterEvents('environmental')" class="event-filter-btn px-4 py-2 rounded-2xl text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-sky-100 dark:hover:bg-slate-700 transition-all">Environment</button>
+                    <button onclick="filterEvents('cultural')" class="event-filter-btn px-4 py-2 rounded-2xl text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-sky-100 dark:hover:bg-slate-700 transition-all">Culture</button>
+                    <button onclick="filterEvents('academic')" class="event-filter-btn px-4 py-2 rounded-2xl text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-sky-100 dark:hover:bg-slate-700 transition-all">Workshops</button>
+                </div>
+            </div>
+
+            <!-- Events Grid -->
+            <div id="eventsGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Javascript dynamic population -->
+            </div>
+
+            <!-- 2026 Term 1 Events -->
+            <div class="mt-16 pt-12 border-t border-slate-100 dark:border-slate-800">
+                <h3 class="text-xl sm:text-2xl font-semibold font-serif text-slate-900 dark:text-white mb-6">2026 Term 1 Events</h3>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="glass-card rounded-3xl overflow-hidden shadow-soft flex flex-col">
+                        <img src="https://raw.githubusercontent.com/vbhcunesco/Website/main/unesco_lightup_6th_nov.jpg" alt="UNESCO Lightup 6th Nov" class="w-full h-auto object-cover">
+                        <div class="p-6">
+                            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                                This event was a cultural reflection of our East Indian heritage.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 pt-16 pb-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 mb-12">
+                
+                <!-- Brand Info -->
+                <div class="space-y-4 md:col-span-2">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-12 h-12 rounded-full overflow-hidden shadow-md flex-shrink-0">
+                            <img src="https://raw.githubusercontent.com/vbhcunesco/Website/main/vbhc_unesco_club_logo.jpg" alt="VBHC UNESCO Club Logo" class="w-full h-full object-cover select-none">
+                        </div>
+                        <span class="text-lg font-semibold text-white tracking-tight">VBHC UNESCO CLUB</span>
+                    </div>
+                    <p class="text-xs sm:text-sm leading-relaxed text-slate-400 max-w-lg">
+                        Dedicated to mobilizing youth around the core ideals of UNESCO: building peace, advancing sustainable development, and fostering intercultural dialogue through value-based education.
+                    </p>
+                    <!-- Social Links -->
+                    <div class="flex items-center gap-3 pt-1">
+                        <a href="javascript:void(0)" onclick="showToast('Social channel: Instagram')" aria-label="Instagram" class="w-8 h-8 rounded-xl bg-slate-800 hover:bg-sky-600 hover:text-white flex items-center justify-center transition-colors text-xs"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="javascript:void(0)" onclick="showToast('Social channel: LinkedIn')" aria-label="LinkedIn" class="w-8 h-8 rounded-xl bg-slate-800 hover:bg-sky-600 hover:text-white flex items-center justify-center transition-colors text-xs"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="javascript:void(0)" onclick="showToast('Social channel: X/Twitter')" aria-label="Twitter" class="w-8 h-8 rounded-xl bg-slate-800 hover:bg-sky-600 hover:text-white flex items-center justify-center transition-colors text-xs"><i class="fa-brands fa-x-twitter"></i></a>
+                        <a href="javascript:void(0)" onclick="showToast('Social channel: YouTube')" aria-label="YouTube" class="w-8 h-8 rounded-xl bg-slate-800 hover:bg-sky-600 hover:text-white flex items-center justify-center transition-colors text-xs"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <!-- Quick Navigation -->
+                <div>
+                    <h4 class="text-xs font-semibold text-white uppercase tracking-wider mb-4">Quick Navigation</h4>
+                    <ul class="space-y-2.5 text-xs sm:text-sm">
+                        <li><a href="#about" class="hover:text-white transition-colors">About Us</a></li>
+                        <li><a href="#sdgs" class="hover:text-white transition-colors">UN Sustainable Development Goals</a></li>
+                        <li><a href="#events" class="hover:text-white transition-colors">Events & Activities</a></li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <!-- Bottom Legal Bar -->
+            <div class="pt-8 border-t border-slate-800 text-xs text-center sm:flex sm:justify-between sm:text-left space-y-4 sm:space-y-0 text-slate-500">
+                <p>&copy; 2026 VBHC UNESCO Club. All rights reserved.</p>
+                <div class="flex justify-center sm:justify-end gap-6">
+                    <a href="javascript:void(0)" onclick="showToast('Privacy Policy details')" class="hover:text-slate-300">Privacy Policy</a>
+                    <a href="javascript:void(0)" onclick="showToast('Club Guidelines')" class="hover:text-slate-300">Guidelines</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Event Details Modal -->
+    <div id="detailModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm transition-all">
+        <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-3xl shadow-soft-lg border border-slate-200 dark:border-slate-800 p-6 sm:p-8 relative max-h-[90vh] overflow-y-auto">
+            <button onclick="closeModal('detailModal')" aria-label="Close Modal" class="absolute top-5 right-5 text-slate-400 hover:text-slate-600 dark:hover:text-white p-2 rounded-xl">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            <div id="detailModalContent">
+                <!-- Dynamically populated -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Box -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-slate-900/90 text-white px-5 py-3 rounded-2xl shadow-soft-lg flex items-center gap-3 border border-slate-800 max-w-sm backdrop-blur-md">
+        <div id="toastIcon" class="text-sky-400 text-base"><i class="fa-solid fa-circle-info"></i></div>
+        <p id="toastMsg" class="text-xs font-medium">Notification message</p>
+    </div>
+
+    <script>
+        // Data Structures
+        const sdgs = [
+            { id: 1, title: "No Poverty", color: "#E5243B", icon: "fa-hand-holding-dollar", desc: "Supporting local outreach and food drive programs." },
+            { id: 2, title: "Zero Hunger", color: "#DDA63A", icon: "fa-wheat-awn", desc: "Promoting community gardens and zero-waste initiatives." },
+            { id: 3, title: "Good Health & Well-being", color: "#4C9F38", icon: "fa-heart-pulse", desc: "Value-based health awareness and wellness drives." },
+            { id: 4, title: "Quality Education", color: "#C5192D", icon: "fa-book-open-reader", desc: "Peer tutoring, STEM workshops, and literacy outreach." },
+            { id: 5, title: "Gender Equality", color: "#FF3A21", icon: "fa-venus-mars", desc: "Advocating for equal opportunities and inclusion." },
+            { id: 6, title: "Clean Water & Sanitation", color: "#26BDE2", icon: "fa-faucet-drip", desc: "Water conservation drives and campus filtration advocacy." },
+            { id: 7, title: "Affordable Clean Energy", color: "#FCC30B", icon: "fa-solar-panel", desc: "Promoting renewable energy awareness." },
+            { id: 8, title: "Decent Work & Growth", color: "#A21942", icon: "fa-chart-line", desc: "Career mentorship and youth forums." },
+            { id: 9, title: "Industry & Innovation", color: "#FD6925", icon: "fa-lightbulb", desc: "Supporting eco-innovations and student research projects." },
+            { id: 10, title: "Reduced Inequalities", color: "#DD1367", icon: "fa-scale-balanced", desc: "Inclusive campus policies and diversity summits." },
+            { id: 11, title: "Sustainable Cities", color: "#FD9D24", icon: "fa-city", desc: "Urban heritage protection and green transportation drives." },
+            { id: 12, title: "Responsible Consumption", color: "#BF8B2E", icon: "fa-recycle", desc: "Plastic-free campaigns and recycling hubs." },
+            { id: 13, title: "Climate Action", color: "#3F7E44", icon: "fa-tree", desc: "Tree planting campaigns and climate literacy workshops." },
+            { id: 14, title: "Life Below Water", color: "#0A97D9", icon: "fa-fish", desc: "Coastal cleanups and aquatic ecosystem preservation." },
+            { id: 15, title: "Life On Land", color: "#56C02B", icon: "fa-paw", desc: "Biodiversity conservation and botanical trails." },
+            { id: 16, title: "Peace & Justice", color: "#00689D", icon: "fa-dove", desc: "Interfaith harmony forums and peace mediation." },
+            { id: 17, title: "Partnerships for Goals", color: "#19486A", icon: "fa-handshake", desc: "Collaborating with local and global partners." }
+        ];
+
+        const events = [];
+
+        // DOM Initialization
+        document.addEventListener('DOMContentLoaded', () => {
+            initAudio();
+            initTheme();
+            renderSDGs();
+            renderEvents('all');
+            initCounters();
+            setupMobileMenu();
+            setupButtonSounds();
+        });
+
+        // Audio System (Tone.js)
+        let audioInitialized = false;
+        let softSynth, clickSynth, chimeSynth;
+
+        function initAudio() {
+            if (audioInitialized) return;
+            try {
+                softSynth = new Tone.Synth({
+                    oscillator: { type: 'sine' },
+                    envelope: { attack: 0.005, decay: 0.12, sustain: 0, release: 0.1 }
+                }).toDestination();
+                softSynth.volume.value = -6;
+
+                clickSynth = new Tone.MembraneSynth({
+                    pitchDecay: 0.01,
+                    octaves: 1.5,
+                    oscillator: { type: 'sine' },
+                    envelope: { attack: 0.001, decay: 0.08, sustain: 0, release: 0.05 }
+                }).toDestination();
+                clickSynth.volume.value = -8;
+
+                chimeSynth = new Tone.PolySynth(Tone.Synth, {
+                    oscillator: { type: 'triangle' },
+                    envelope: { attack: 0.01, decay: 0.2, sustain: 0, release: 0.2 }
+                }).toDestination();
+                chimeSynth.volume.value = -4;
+
+                audioInitialized = true;
+            } catch(e) {
+                console.log('Tone.js audio setup ready');
+            }
+        }
+
+        function ensureAudioStarted() {
+            if (typeof Tone !== 'undefined' && Tone.context.state !== 'running') {
+                Tone.start();
+            }
+            if (!audioInitialized) {
+                initAudio();
+            }
+        }
+
+        function playSoftClick() {
+            ensureAudioStarted();
+            if (clickSynth) {
+                try { clickSynth.triggerAttackRelease("C4", "16n"); } catch(e){}
+            }
+        }
+
+        function playChimeSound(isLight = false) {
+            ensureAudioStarted();
+            if (chimeSynth) {
+                try {
+                    const notes = isLight ? ["E5", "B5"] : ["C5", "G5"];
+                    chimeSynth.triggerAttackRelease(notes, "16n");
+                } catch(e){}
+            }
+        }
+
+        function playPopSound() {
+            ensureAudioStarted();
+            if (softSynth) {
+                try { softSynth.triggerAttackRelease("G4", "16n"); } catch(e){}
+            }
+        }
+
+        function setupButtonSounds() {
+            document.addEventListener('click', (e) => {
+                const target = e.target.closest('button, a, .cursor-pointer');
+                if (target) {
+                    if (target.id === 'themeToggleBtn') {
+                        const isDark = document.documentElement.classList.contains('dark');
+                        playChimeSound(!isDark);
+                    } else if (target.classList.contains('event-filter-btn') || target.tagName === 'A') {
+                        playSoftClick();
+                    } else {
+                        playPopSound();
+                    }
+                }
+            });
+        }
+
+        // Theme Toggle Setup
+        function initTheme() {
+            const toggleBtn = document.getElementById('themeToggleBtn');
+            const themeIcon = document.getElementById('themeIcon');
+
+            toggleBtn.addEventListener('click', () => {
+                const isDark = document.documentElement.classList.toggle('dark');
+                themeIcon.className = `fa-solid ${isDark ? 'fa-sun' : 'fa-moon'} text-base`;
+            });
+        }
+
+        // Render UN SDGs Grid
+        function renderSDGs() {
+            const container = document.getElementById('sdgGrid');
+            container.innerHTML = sdgs.map(sdg => `
+                <div onclick="openSDGDetail(${sdg.id})" class="cursor-pointer group p-4 rounded-2xl bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700/60 hover:shadow-soft transition-all duration-300 transform hover:-translate-y-0.5">
+                    <div class="flex items-center justify-between mb-2.5">
+                        <span class="w-6 h-6 rounded-md text-white font-bold text-[11px] flex items-center justify-center" style="background-color: ${sdg.color}">
+                            ${sdg.id}
+                        </span>
+                        <i class="fa-solid ${sdg.icon} text-slate-300 dark:text-slate-600 group-hover:text-sky-500 transition-colors text-xs"></i>
+                    </div>
+                    <h4 class="font-semibold text-xs text-slate-800 dark:text-white line-clamp-1 mb-1">${sdg.title}</h4>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-2 leading-relaxed">${sdg.desc}</p>
+                </div>
+            `).join('');
+        }
+
+        // SDG Detail Modal Helper
+        function openSDGDetail(id) {
+            const sdg = sdgs.find(s => s.id === id);
+            if(!sdg) return;
+
+            const modalContent = document.getElementById('detailModalContent');
+            modalContent.innerHTML = `
+                <div class="space-y-4">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg text-white text-xs font-semibold" style="background-color: ${sdg.color}">
+                        SDG Goal #${sdg.id}
+                    </div>
+                    <h3 class="text-xl font-semibold font-serif text-slate-900 dark:text-white">${sdg.title}</h3>
+                    <p class="text-slate-600 dark:text-slate-300 text-xs sm:text-sm leading-relaxed">${sdg.desc}</p>
+                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-100 dark:border-slate-700">
+                        <h4 class="font-semibold text-xs uppercase tracking-wider text-sky-600 dark:text-sky-400 mb-1.5">Alignment & Action</h4>
+                        <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                            VBHC UNESCO Club hosts student workshops and community volunteering initiatives directly linked to supporting SDG #${sdg.id}.
+                        </p>
+                    </div>
+                    <div class="pt-2 flex justify-end">
+                        <button onclick="closeModal('detailModal')" class="px-5 py-2 rounded-xl bg-sky-600 text-white text-xs font-medium hover:bg-sky-700 transition-colors">Close</button>
+                    </div>
+                </div>
+            `;
+            openModal('detailModal');
+        }
+
+        // Render Events
+        function renderEvents(filter = 'all') {
+            const container = document.getElementById('eventsGrid');
+            const filtered = filter === 'all' ? events : events.filter(e => e.category === filter);
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="col-span-full text-center py-12 px-6 glass-card rounded-3xl border border-slate-100 dark:border-slate-800">
+                        <div class="w-12 h-12 rounded-2xl bg-sky-50 dark:bg-sky-900/40 text-sky-500 mx-auto flex items-center justify-center text-xl mb-3">
+                            <i class="fa-regular fa-calendar font-normal"></i>
+                        </div>
+                        <h3 class="text-base font-semibold text-slate-900 dark:text-white mb-1">No Upcoming Events</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 max-w-sm mx-auto">There are currently no events scheduled. Please check back later for future announcements and activities.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = filtered.map(e => `
+                <div class="glass-card rounded-3xl overflow-hidden hover:shadow-soft transition-all duration-300 flex flex-col">
+                    <div class="relative h-44 overflow-hidden">
+                        <img src="${e.image}" alt="${e.title}" class="w-full h-full object-cover">
+                        <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full text-[10px] font-medium bg-slate-900/70 text-white backdrop-blur-md uppercase tracking-wider">
+                            ${e.category}
+                        </span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                        <div class="space-y-2">
+                            <div class="flex items-center gap-3 text-xs font-medium text-sky-600 dark:text-sky-400">
+                                <span><i class="fa-regular fa-calendar mr-1"></i> ${e.date}</span>
+                                <span><i class="fa-regular fa-clock mr-1"></i> ${e.time}</span>
+                            </div>
+                            <h3 class="text-base font-semibold text-slate-900 dark:text-white leading-snug">${e.title}</h3>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 line-clamp-2 leading-relaxed">${e.desc}</p>
+                        </div>
+
+                        <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                            <button onclick="registerEvent('${e.title}')" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-medium transition-all shadow-soft">
+                                Event Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterEvents(cat) {
+            document.querySelectorAll('.event-filter-btn').forEach(btn => {
+                btn.classList.remove('bg-sky-600', 'text-white');
+                btn.classList.add('bg-slate-100', 'dark:bg-slate-800', 'text-slate-600', 'dark:text-slate-300');
+            });
+            event.target.classList.remove('bg-slate-100', 'dark:bg-slate-800', 'text-slate-600', 'dark:text-slate-300');
+            event.target.classList.add('bg-sky-600', 'text-white');
+            renderEvents(cat);
+        }
+
+        function registerEvent(title) {
+            const modalContent = document.getElementById('detailModalContent');
+            modalContent.innerHTML = `
+                <div class="space-y-4">
+                    <span class="text-xs font-semibold uppercase tracking-widest text-sky-600 dark:text-sky-400">Activity Info</span>
+                    <h3 class="text-xl font-semibold font-serif text-slate-900 dark:text-white">${title}</h3>
+                    <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">This event is open to all students and community members interested in education, environmental sustainability, and cultural heritage.</p>
+                    <div class="pt-2 flex justify-end">
+                        <button onclick="closeModal('detailModal')" class="px-5 py-2.5 rounded-xl bg-sky-600 text-white text-xs font-medium hover:bg-sky-700 transition-colors">Close</button>
+                    </div>
+                </div>
+            `;
+            openModal('detailModal');
+        }
+
+        // Modal Handlers
+        function openModal(id) {
+            document.getElementById(id).classList.remove('hidden');
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+        }
+
+        // Toast Notification System
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toastMsg');
+            toastMsg.innerText = message;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        // Animated Number Counters
+        function initCounters() {
+            const counters = document.querySelectorAll('.counter');
+            const speed = 150;
+
+            counters.forEach(counter => {
+                const updateCount = () => {
+                    const target = +counter.getAttribute('data-target');
+                    const count = +counter.innerText;
+                    const inc = Math.max(1, Math.floor(target / speed));
+
+                    if (count < target) {
+                        counter.innerText = count + inc;
+                        setTimeout(updateCount, 25);
+                    } else {
+                        counter.innerText = target;
+                    }
+                };
+                updateCount();
+            });
+        }
+
+        // Mobile Menu Drawer Handler
+        function setupMobileMenu() {
+            const btn = document.getElementById('mobileMenuBtn');
+            const menu = document.getElementById('mobileMenu');
+            btn.addEventListener('click', () => {
+                menu.classList.toggle('hidden');
+            });
+            document.querySelectorAll('.mobile-link').forEach(link => {
+                link.addEventListener('click', () => menu.classList.add('hidden'));
+            });
+        }
+    </script>
+</body>
+</html>
